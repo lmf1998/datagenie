@@ -1,0 +1,18 @@
+{
+  "user_query": "小天鹅这个企业在行内合作情况怎么样？",
+  "ai_selected": [
+    "t_corp_deposit",
+    "t_corp_loan",
+    "t_corp_payroll",
+    "t_corp_settle",
+    "t_corp_product"
+  ],
+  "user_correction": {
+    "add": [],
+    "remove": [
+      "t_corp_payroll"
+    ]
+  },
+  "timestamp": "2026-06-16T16:42:10.588039",
+  "used_as_fewshot": false
+}

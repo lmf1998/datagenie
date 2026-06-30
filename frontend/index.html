@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>问数精灵 - 智能问数Agent</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <!-- 登录页 -->
+    <div id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="login-logo">🧞</div>
+            <h2 class="login-title">问数精灵</h2>
+            <p class="login-subtitle">请登录后使用</p>
+            <div class="login-form">
+                <div class="login-field">
+                    <label>用户名</label>
+                    <input type="text" id="loginUsername" placeholder="请输入用户名" autocomplete="off">
+                </div>
+                <div class="login-field">
+                    <label>密码</label>
+                    <input type="password" id="loginPassword" placeholder="请输入密码">
+                </div>
+                <div id="loginError" class="login-error"></div>
+                <button id="loginBtn" class="login-btn" onclick="handleLogin()">登 录</button>
+            </div>
+            <p class="login-hint">默认账号: admin / admin123</p>
+        </div>
+    </div>
+
+    <!-- 主应用 -->
+    <div id="mainApp" class="hidden">
+        <header class="hero">
+            <div class="hero-inner">
+                <div class="hero-top-row">
+                    <div class="hero-badge"><span class="dot"></span> 智能问数Agent</div>
+                    <div class="user-bar">
+                        <span class="user-name">👤 <span id="userDisplayName">管理员</span></span>
+                        <button class="user-btn" onclick="togglePasswordModal()">修改密码</button>
+                        <button class="user-btn logout-btn" onclick="handleLogout()">退出</button>
+                    </div>
+                </div>
+                <h1>问数精灵</h1>
+                <p class="subtitle">用自然语言问数，让AI完成从意图理解到数据查询再到可视化的全链路闭环</p>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="query-section">
+                <div class="query-box">
+                    <div class="query-icon">💬</div>
+                    <input type="text" id="queryInput" placeholder="请输入您的问题，例如：小天鹅这个企业在行内合作情况怎么样？" autocomplete="off">
+                    <button id="queryBtn" onclick="submitQuery()">
+                        <span id="btnText">问数</span>
+                        <span id="btnLoading" class="hidden">查询中...</span>
+                    </button>
+                </div>
+                <div class="query-examples">
+                    <span class="examples-label">试试这些：</span>
+                    <button class="example-btn" onclick="fillQuery('小天鹅这个企业在行内合作情况怎么样？')">小天鹅合作情况</button>
+                    <button class="example-btn" onclick="fillQuery('小天鹅的存款情况')">存款查询</button>
+                    <button class="example-btn" onclick="fillQuery('海尔的贷款余额是多少')">贷款查询</button>
+                    <button class="example-btn" onclick="fillQuery('苏宁的代发情况')">代发查询</button>
+                    <button class="example-btn" onclick="fillQuery('南京新街口支行的经营情况')">支行经营</button>
+                </div>
+            </div>
+
+            <div id="intentSection" class="hidden">
+                <div class="section-header">
+                    <div class="section-num">意图解析</div>
+                    <div class="section-title">AI理解了您的意图</div>
+                </div>
+                <div id="intentInfo" class="intent-cards"></div>
+            </div>
+
+            <div id="sqlSection" class="hidden">
+                <div class="section-header">
+                    <div class="section-num">SQL生成</div>
+                    <div class="section-title">生成的查询语句</div>
+                </div>
+                <div id="sqlInfo" class="sql-cards"></div>
+            </div>
+
+            <div id="resultSection" class="hidden">
+                <div class="section-header">
+                    <div class="section-num">查询结果</div>
+                    <div class="section-title">数据可视化</div>
+                </div>
+                <div id="resultContainer" class="result-container"></div>
+            </div>
+
+            <div id="correctionSection" class="hidden">
+                <div class="section-header">
+                    <div class="section-num">人机协同</div>
+                    <div class="section-title">结果修正</div>
+                </div>
+                <div class="correction-box">
+                    <p class="correction-desc">如果AI查询的数据不完整，您可以补充需要查看的数据维度：</p>
+                    <div id="correctionOptions" class="correction-options"></div>
+                    <button class="correction-submit-btn" onclick="submitCorrection()">提交修正</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- 修改密码弹窗 -->
+    <div id="passwordModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>修改密码</h3>
+                <button class="modal-close" onclick="togglePasswordModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="login-field">
+                    <label>原密码</label>
+                    <input type="password" id="oldPassword" placeholder="请输入原密码">
+                </div>
+                <div class="login-field">
+                    <label>新密码</label>
+                    <input type="password" id="newPassword" placeholder="至少6位">
+                </div>
+                <div class="login-field">
+                    <label>确认新密码</label>
+                    <input type="password" id="confirmPassword" placeholder="再次输入新密码">
+                </div>
+                <div id="passwordError" class="login-error"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-cancel-btn" onclick="togglePasswordModal()">取消</button>
+                <button class="modal-confirm-btn" onclick="handleChangePassword()">确认修改</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

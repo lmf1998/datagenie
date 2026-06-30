@@ -1,0 +1,10 @@
+{
+  "name": "datagenie-backend",
+  "version": "1.0.0",
+  "description": "问数精灵 - 智能问数Agent后端服务",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "install-deps": "pip install -r requirements.txt"
+  }
+}

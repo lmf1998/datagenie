@@ -1,0 +1,62 @@
+{
+  "corporations": [
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "corp_short_name": "小天鹅", "credit_code": "91320100MA1MRHHN5X", "legal_person": "张明", "industry": "制造业", "industry_code": "C38", "region": "南京"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "corp_short_name": "海尔", "credit_code": "9137000026717776XF", "legal_person": "李华", "industry": "制造业", "industry_code": "C38", "region": "青岛"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "corp_short_name": "苏宁", "credit_code": "9132010072179XX1XC", "legal_person": "张近东", "industry": "零售业", "industry_code": "F52", "region": "南京"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "corp_short_name": "中车浦镇", "credit_code": "913201001348XX2XJ", "legal_person": "王伟", "industry": "制造业", "industry_code": "C37", "region": "南京"},
+    {"corp_id": 10090, "corp_name": "江苏银行股份有限公司", "corp_short_name": "江苏银行", "credit_code": "9132000078XX3X0XQ", "legal_person": "夏平", "industry": "金融业", "industry_code": "J66", "region": "南京"}
+  ],
+  "branches": [
+    {"branch_id": 201, "branch_name": "南京新街口支行", "region": "南京", "parent_branch": "南京分行", "open_date": "2005-06-01"},
+    {"branch_id": 202, "branch_name": "南京鼓楼支行", "region": "南京", "parent_branch": "南京分行", "open_date": "2008-03-15"},
+    {"branch_id": 203, "branch_name": "南京建邺支行", "region": "南京", "parent_branch": "南京分行", "open_date": "2012-09-01"}
+  ],
+  "t_corp_deposit": [
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "deposit_balance": 52800000.00, "deposit_avg_daily": 48500000.00, "deposit_avg_monthly": 49200000.00, "deposit_trend": "up", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "deposit_balance": 128000000.00, "deposit_avg_daily": 115000000.00, "deposit_avg_monthly": 118000000.00, "deposit_trend": "up", "report_date": "2026-05-31"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "deposit_balance": 85000000.00, "deposit_avg_daily": 72000000.00, "deposit_avg_monthly": 75000000.00, "deposit_trend": "down", "report_date": "2026-05-31"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "deposit_balance": 35000000.00, "deposit_avg_daily": 32000000.00, "deposit_avg_monthly": 33000000.00, "deposit_trend": "flat", "report_date": "2026-05-31"},
+    {"corp_id": 10090, "corp_name": "江苏银行股份有限公司", "deposit_balance": 950000000.00, "deposit_avg_daily": 880000000.00, "deposit_avg_monthly": 900000000.00, "deposit_trend": "up", "report_date": "2026-05-31"}
+  ],
+  "t_corp_loan": [
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "credit_limit": 100000000.00, "loan_balance": 65000000.00, "loan_rate": 0.0435, "loan_maturity_date": "2027-06-30", "loan_type": "流动资金", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "credit_limit": 500000000.00, "loan_balance": 280000000.00, "loan_rate": 0.0385, "loan_maturity_date": "2028-12-31", "loan_type": "固定资产", "report_date": "2026-05-31"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "credit_limit": 200000000.00, "loan_balance": 180000000.00, "loan_rate": 0.0480, "loan_maturity_date": "2026-12-31", "loan_type": "流动资金", "report_date": "2026-05-31"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "credit_limit": 80000000.00, "loan_balance": 45000000.00, "loan_rate": 0.0410, "loan_maturity_date": "2027-09-30", "loan_type": "供应链融资", "report_date": "2026-05-31"},
+    {"corp_id": 10090, "corp_name": "江苏银行股份有限公司", "credit_limit": 0, "loan_balance": 0, "loan_rate": 0, "loan_maturity_date": "", "loan_type": "", "report_date": "2026-05-31"}
+  ],
+  "t_corp_payroll": [
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "payroll_count": 3200, "payroll_amount": 15600000.00, "payroll_coverage": 85.50, "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "payroll_count": 8500, "payroll_amount": 52000000.00, "payroll_coverage": 92.00, "report_date": "2026-05-31"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "payroll_count": 12000, "payroll_amount": 78000000.00, "payroll_coverage": 78.00, "report_date": "2026-05-31"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "payroll_count": 2800, "payroll_amount": 12000000.00, "payroll_coverage": 88.00, "report_date": "2026-05-31"},
+    {"corp_id": 10090, "corp_name": "江苏银行股份有限公司", "payroll_count": 15000, "payroll_amount": 95000000.00, "payroll_coverage": 95.00, "report_date": "2026-05-31"}
+  ],
+  "t_corp_settle": [
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "settle_amount": 230000000.00, "settle_count": 4560, "settle_channel": "网银", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "settle_amount": 850000000.00, "settle_count": 12000, "settle_channel": "网银", "report_date": "2026-05-31"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "settle_amount": 520000000.00, "settle_count": 8900, "settle_channel": "手机银行", "report_date": "2026-05-31"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "settle_amount": 180000000.00, "settle_count": 3200, "settle_channel": "柜面", "report_date": "2026-05-31"},
+    {"corp_id": 10090, "corp_name": "江苏银行股份有限公司", "settle_amount": 1500000000.00, "settle_count": 25000, "settle_channel": "网银", "report_date": "2026-05-31"}
+  ],
+  "t_corp_product": [
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "product_name": "票据池", "product_status": "active", "open_date": "2024-03-15", "report_date": "2026-05-31"},
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "product_name": "供应链融资", "product_status": "active", "open_date": "2023-08-20", "report_date": "2026-05-31"},
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "product_name": "国际结算", "product_status": "active", "open_date": "2025-01-10", "report_date": "2026-05-31"},
+    {"corp_id": 10086, "corp_name": "南京小天鹅电器有限公司", "product_name": "现金管理", "product_status": "pending", "open_date": "", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "product_name": "票据池", "product_status": "active", "open_date": "2022-06-01", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "product_name": "供应链融资", "product_status": "active", "open_date": "2023-01-15", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "product_name": "国际结算", "product_status": "active", "open_date": "2021-11-20", "report_date": "2026-05-31"},
+    {"corp_id": 10087, "corp_name": "海尔智家股份有限公司", "product_name": "现金管理", "product_status": "active", "open_date": "2022-09-01", "report_date": "2026-05-31"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "product_name": "票据池", "product_status": "active", "open_date": "2023-05-10", "report_date": "2026-05-31"},
+    {"corp_id": 10088, "corp_name": "苏宁易购集团股份有限公司", "product_name": "供应链融资", "product_status": "inactive", "open_date": "2024-02-28", "report_date": "2026-05-31"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "product_name": "国际结算", "product_status": "active", "open_date": "2024-07-01", "report_date": "2026-05-31"},
+    {"corp_id": 10089, "corp_name": "中车南京浦镇车辆有限公司", "product_name": "供应链融资", "product_status": "active", "open_date": "2025-03-15", "report_date": "2026-05-31"},
+    {"corp_id": 10090, "corp_name": "江苏银行股份有限公司", "product_name": "现金管理", "product_status": "active", "open_date": "2020-01-01", "report_date": "2026-05-31"}
+  ],
+  "t_branch_kpi_detail": [
+    {"branch_id": 201, "branch_name": "南京新街口支行", "kpi_date": "2026-05-31", "deposit_balance": 580000.00, "loan_balance": 420000.00, "revenue": 8500.00, "profit": 3200.00},
+    {"branch_id": 202, "branch_name": "南京鼓楼支行", "kpi_date": "2026-05-31", "deposit_balance": 450000.00, "loan_balance": 380000.00, "revenue": 6800.00, "profit": 2500.00},
+    {"branch_id": 203, "branch_name": "南京建邺支行", "kpi_date": "2026-05-31", "deposit_balance": 320000.00, "loan_balance": 280000.00, "revenue": 5200.00, "profit": 1900.00}
+  ]
+}

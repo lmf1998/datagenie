@@ -1,0 +1,135 @@
+{
+  "metrics": [
+    {
+      "id": "corp_cooperation_overview",
+      "name": "企业合作全貌",
+      "description": "查看企业在行内的整体合作情况，包括存款、贷款、代发、结算、产品持有等",
+      "synonyms": ["合作情况", "合作全貌", "合作状况", "合作概览", "综合情况", "整体情况", "全面情况"],
+      "tables": ["t_corp_deposit", "t_corp_loan", "t_corp_payroll", "t_corp_settle", "t_corp_product"],
+      "fields": {
+        "t_corp_deposit": ["deposit_balance", "deposit_avg_daily", "deposit_trend"],
+        "t_corp_loan": ["credit_limit", "loan_balance", "loan_rate", "loan_type"],
+        "t_corp_payroll": ["payroll_count", "payroll_amount", "payroll_coverage"],
+        "t_corp_settle": ["settle_amount", "settle_count", "settle_channel"],
+        "t_corp_product": ["product_name", "product_status"]
+      },
+      "output_format": "corp_overview",
+      "component_mapping": {
+        "header": {"title": "企业合作全景", "subtitle": "{corp_name}在行内合作情况总览"},
+        "stat_cards": [
+          {"label": "存款余额", "field": "deposit_balance", "unit": "元", "format": "currency"},
+          {"label": "贷款余额", "field": "loan_balance", "unit": "元", "format": "currency"},
+          {"label": "代发人数", "field": "payroll_count", "unit": "人", "format": "number"},
+          {"label": "月结算量", "field": "settle_amount", "unit": "元", "format": "currency"}
+        ],
+        "progress_bars": [
+          {"label": "授信使用率", "value_field": "loan_balance", "total_field": "credit_limit", "format": "percent"},
+          {"label": "代发覆盖率", "field": "payroll_coverage", "format": "percent"}
+        ],
+        "table": {"title": "持有产品明细", "columns": ["product_name", "product_status", "open_date"]}
+      }
+    },
+    {
+      "id": "corp_deposit_detail",
+      "name": "企业存款详情",
+      "description": "查看企业在行内的存款数据，包括时点余额、日均余额、月均余额、趋势等",
+      "synonyms": ["存款情况", "存款余额", "存款多少", "存款数据", "存款详情", "日均存款"],
+      "tables": ["t_corp_deposit"],
+      "fields": {
+        "t_corp_deposit": ["deposit_balance", "deposit_avg_daily", "deposit_avg_monthly", "deposit_trend"]
+      },
+      "output_format": "single_metric",
+      "component_mapping": {
+        "header": {"title": "企业存款详情", "subtitle": "{corp_name}存款数据"},
+        "stat_cards": [
+          {"label": "时点余额", "field": "deposit_balance", "unit": "元", "format": "currency"},
+          {"label": "日均余额", "field": "deposit_avg_daily", "unit": "元", "format": "currency"},
+          {"label": "月均余额", "field": "deposit_avg_monthly", "unit": "元", "format": "currency"}
+        ],
+        "tag": {"label": "趋势", "field": "deposit_trend", "mapping": {"up": "上升", "down": "下降", "flat": "持平"}}
+      }
+    },
+    {
+      "id": "corp_loan_detail",
+      "name": "企业贷款详情",
+      "description": "查看企业在行内的贷款数据，包括授信额度、贷款余额、利率、到期日等",
+      "synonyms": ["贷款情况", "贷款余额", "授信情况", "贷款利率", "贷款到期", "贷款详情"],
+      "tables": ["t_corp_loan"],
+      "fields": {
+        "t_corp_loan": ["credit_limit", "loan_balance", "loan_rate", "loan_maturity_date", "loan_type"]
+      },
+      "output_format": "single_metric",
+      "component_mapping": {
+        "header": {"title": "企业贷款详情", "subtitle": "{corp_name}贷款数据"},
+        "stat_cards": [
+          {"label": "授信额度", "field": "credit_limit", "unit": "元", "format": "currency"},
+          {"label": "贷款余额", "field": "loan_balance", "unit": "元", "format": "currency"}
+        ],
+        "progress_bars": [
+          {"label": "授信使用率", "value_field": "loan_balance", "total_field": "credit_limit", "format": "percent"}
+        ],
+        "table": {"title": "贷款明细", "columns": ["loan_type", "loan_rate", "loan_maturity_date"]}
+      }
+    },
+    {
+      "id": "corp_payroll_detail",
+      "name": "企业代发详情",
+      "description": "查看企业在行内的代发工资数据，包括代发人数、代发金额、覆盖率等",
+      "synonyms": ["代发情况", "代发工资", "代发人数", "代发金额", "代发详情"],
+      "tables": ["t_corp_payroll"],
+      "fields": {
+        "t_corp_payroll": ["payroll_count", "payroll_amount", "payroll_coverage"]
+      },
+      "output_format": "single_metric",
+      "component_mapping": {
+        "header": {"title": "企业代发详情", "subtitle": "{corp_name}代发数据"},
+        "stat_cards": [
+          {"label": "代发人数", "field": "payroll_count", "unit": "人", "format": "number"},
+          {"label": "月代发金额", "field": "payroll_amount", "unit": "元", "format": "currency"}
+        ],
+        "progress_bars": [
+          {"label": "代发覆盖率", "field": "payroll_coverage", "format": "percent"}
+        ]
+      }
+    },
+    {
+      "id": "corp_settle_detail",
+      "name": "企业结算详情",
+      "description": "查看企业在行内的结算数据，包括结算金额、交易笔数、主要渠道等",
+      "synonyms": ["结算情况", "交易量", "结算金额", "交易笔数", "结算详情", "结算数据", "结算"],
+      "tables": ["t_corp_settle"],
+      "fields": {
+        "t_corp_settle": ["settle_amount", "settle_count", "settle_channel"]
+      },
+      "output_format": "single_metric",
+      "component_mapping": {
+        "header": {"title": "企业结算详情", "subtitle": "{corp_name}结算数据"},
+        "stat_cards": [
+          {"label": "月结算金额", "field": "settle_amount", "unit": "元", "format": "currency"},
+          {"label": "月交易笔数", "field": "settle_count", "unit": "笔", "format": "number"}
+        ],
+        "tag": {"label": "主要渠道", "field": "settle_channel"}
+      }
+    },
+    {
+      "id": "branch_kpi_overview",
+      "name": "支行经营概况",
+      "description": "查看支行的经营指标，包括存款、贷款、营收、利润等",
+      "synonyms": ["支行经营", "支行业绩", "支行KPI", "支行经营情况", "支行经营概况", "经营情况", "经营", "业绩", "KPI"],
+      "tables": ["t_branch_kpi_detail"],
+      "fields": {
+        "t_branch_kpi_detail": ["deposit_balance", "loan_balance", "revenue", "profit"]
+      },
+      "output_format": "single_metric",
+      "component_mapping": {
+        "header": {"title": "支行经营概况", "subtitle": "{branch_name}经营数据"},
+        "stat_cards": [
+          {"label": "存款余额", "field": "deposit_balance", "unit": "万元", "format": "currency"},
+          {"label": "贷款余额", "field": "loan_balance", "unit": "万元", "format": "currency"},
+          {"label": "营收", "field": "revenue", "unit": "万元", "format": "currency"},
+          {"label": "利润", "field": "profit", "unit": "万元", "format": "currency"}
+        ]
+      }
+    }
+  ]
+}

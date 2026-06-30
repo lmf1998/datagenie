@@ -1,0 +1,129 @@
+{
+  "tables": {
+    "t_corp_deposit": {
+      "table_name": "t_corp_deposit",
+      "business_name": "企业存款表",
+      "business_desc": "记录企业在行内的存款数据，包括时点余额、日均余额、月均余额等。当用户问'企业存款''存款余额''存款情况'时，应该查这张表。",
+      "fields": [
+        {"name": "corp_id", "type": "int", "comment": "企业ID，关联dim_company表", "example": 10086},
+        {"name": "corp_name", "type": "varchar(200)", "comment": "企业全称", "example": "南京小天鹅电器有限公司"},
+        {"name": "deposit_balance", "type": "decimal(18,2)", "comment": "存款时点余额（元）", "example": 52800000.00},
+        {"name": "deposit_avg_daily", "type": "decimal(18,2)", "comment": "存款日均余额（元）", "example": 48500000.00},
+        {"name": "deposit_avg_monthly", "type": "decimal(18,2)", "comment": "存款月均余额（元）", "example": 49200000.00},
+        {"name": "deposit_trend", "type": "varchar(10)", "comment": "存款趋势：up上升/down下降/flat持平", "example": "up"},
+        {"name": "report_date", "type": "date", "comment": "数据报告日期", "example": "2026-05-31"}
+      ],
+      "typical_queries": ["企业存款余额", "存款情况", "存款趋势", "日均存款"],
+      "related_tables": ["t_corp_loan", "t_corp_payroll", "t_corp_settle"]
+    },
+    "t_corp_loan": {
+      "table_name": "t_corp_loan",
+      "business_name": "企业贷款表",
+      "business_desc": "记录企业在行内的贷款数据，包括授信额度、贷款余额、利率、到期日等。当用户问'企业贷款''贷款余额''授信情况''贷款到期'时，应该查这张表。",
+      "fields": [
+        {"name": "corp_id", "type": "int", "comment": "企业ID", "example": 10086},
+        {"name": "corp_name", "type": "varchar(200)", "comment": "企业全称", "example": "南京小天鹅电器有限公司"},
+        {"name": "credit_limit", "type": "decimal(18,2)", "comment": "授信额度（元）", "example": 100000000.00},
+        {"name": "loan_balance", "type": "decimal(18,2)", "comment": "贷款余额（元）", "example": 65000000.00},
+        {"name": "loan_rate", "type": "decimal(5,4)", "comment": "贷款年利率", "example": 0.0435},
+        {"name": "loan_maturity_date", "type": "date", "comment": "贷款到期日", "example": "2027-06-30"},
+        {"name": "loan_type", "type": "varchar(50)", "comment": "贷款类型：流动资金/固定资产/供应链融资", "example": "流动资金"},
+        {"name": "report_date", "type": "date", "comment": "数据报告日期", "example": "2026-05-31"}
+      ],
+      "typical_queries": ["企业贷款余额", "授信情况", "贷款利率", "贷款到期日"],
+      "related_tables": ["t_corp_deposit", "t_corp_settle"]
+    },
+    "t_corp_payroll": {
+      "table_name": "t_corp_payroll",
+      "business_name": "企业代发表",
+      "business_desc": "记录企业在行内的代发工资数据，包括代发人数、代发金额、代发覆盖率等。当用户问'代发情况''代发工资''代发人数'时，应该查这张表。",
+      "fields": [
+        {"name": "corp_id", "type": "int", "comment": "企业ID", "example": 10086},
+        {"name": "corp_name", "type": "varchar(200)", "comment": "企业全称", "example": "南京小天鹅电器有限公司"},
+        {"name": "payroll_count", "type": "int", "comment": "代发人数", "example": 3200},
+        {"name": "payroll_amount", "type": "decimal(18,2)", "comment": "月代发金额（元）", "example": 15600000.00},
+        {"name": "payroll_coverage", "type": "decimal(5,2)", "comment": "代发覆盖率（%）", "example": 85.50},
+        {"name": "report_date", "type": "date", "comment": "数据报告日期", "example": "2026-05-31"}
+      ],
+      "typical_queries": ["代发情况", "代发工资", "代发人数", "代发金额"],
+      "related_tables": ["t_corp_deposit", "t_corp_loan"]
+    },
+    "t_corp_settle": {
+      "table_name": "t_corp_settle",
+      "business_name": "企业结算表",
+      "business_desc": "记录企业在行内的结算数据，包括结算金额、交易笔数、活跃度等。当用户问'结算情况''交易量''结算金额'时，应该查这张表。",
+      "fields": [
+        {"name": "corp_id", "type": "int", "comment": "企业ID", "example": 10086},
+        {"name": "corp_name", "type": "varchar(200)", "comment": "企业全称", "example": "南京小天鹅电器有限公司"},
+        {"name": "settle_amount", "type": "decimal(18,2)", "comment": "月结算金额（元）", "example": 230000000.00},
+        {"name": "settle_count", "type": "int", "comment": "月交易笔数", "example": 4560},
+        {"name": "settle_channel", "type": "varchar(50)", "comment": "主要结算渠道：网银/柜面/手机银行", "example": "网银"},
+        {"name": "report_date", "type": "date", "comment": "数据报告日期", "example": "2026-05-31"}
+      ],
+      "typical_queries": ["结算情况", "交易量", "结算金额", "交易笔数"],
+      "related_tables": ["t_corp_deposit", "t_corp_loan"]
+    },
+    "t_corp_product": {
+      "table_name": "t_corp_product",
+      "business_name": "企业产品持有表",
+      "business_desc": "记录企业持有的行内产品信息，包括已开通产品、使用状态等。当用户问'产品持有''开通了什么产品''产品使用情况'时，应该查这张表。",
+      "fields": [
+        {"name": "corp_id", "type": "int", "comment": "企业ID", "example": 10086},
+        {"name": "corp_name", "type": "varchar(200)", "comment": "企业全称", "example": "南京小天鹅电器有限公司"},
+        {"name": "product_name", "type": "varchar(100)", "comment": "产品名称", "example": "票据池"},
+        {"name": "product_status", "type": "varchar(20)", "comment": "产品状态：active使用中/inactive未使用/pending申请中", "example": "active"},
+        {"name": "open_date", "type": "date", "comment": "开通日期", "example": "2024-03-15"},
+        {"name": "report_date", "type": "date", "comment": "数据报告日期", "example": "2026-05-31"}
+      ],
+      "typical_queries": ["产品持有", "开通产品", "产品使用情况"],
+      "related_tables": ["t_corp_deposit", "t_corp_loan"]
+    },
+    "t_branch_kpi_detail": {
+      "table_name": "t_branch_kpi_detail",
+      "business_name": "支行KPI明细表",
+      "business_desc": "记录支行每天的经营指标，包括存款余额、贷款余额、营收、利润，是分析支行业绩的核心表。当用户问'支行经营情况''支行业绩''支行KPI'时，应该查这张表。",
+      "fields": [
+        {"name": "branch_id", "type": "int", "comment": "支行ID", "example": 201},
+        {"name": "branch_name", "type": "varchar(100)", "comment": "支行名称", "example": "南京新街口支行"},
+        {"name": "kpi_date", "type": "date", "comment": "KPI日期", "example": "2026-05-31"},
+        {"name": "deposit_balance", "type": "decimal(18,2)", "comment": "存款余额（万元）", "example": 580000.00},
+        {"name": "loan_balance", "type": "decimal(18,2)", "comment": "贷款余额（万元）", "example": 420000.00},
+        {"name": "revenue", "type": "decimal(18,2)", "comment": "营收（万元）", "example": 8500.00},
+        {"name": "profit", "type": "decimal(18,2)", "comment": "利润（万元）", "example": 3200.00}
+      ],
+      "typical_queries": ["支行经营情况", "支行业绩", "支行KPI", "支行存款贷款"],
+      "related_tables": ["dim_branch"]
+    },
+    "dim_company": {
+      "table_name": "dim_company",
+      "business_name": "企业维度表",
+      "business_desc": "记录企业基本信息，包括名称、统一社会信用代码、法人、行业分类等。当需要解析企业名称、获取企业基本信息时，应该查这张表。",
+      "fields": [
+        {"name": "corp_id", "type": "int", "comment": "企业ID", "example": 10086},
+        {"name": "corp_name", "type": "varchar(200)", "comment": "企业全称", "example": "南京小天鹅电器有限公司"},
+        {"name": "corp_short_name", "type": "varchar(50)", "comment": "企业简称", "example": "小天鹅"},
+        {"name": "credit_code", "type": "varchar(18)", "comment": "统一社会信用代码", "example": "91320100MA1MRHHN5X"},
+        {"name": "legal_person", "type": "varchar(20)", "comment": "法人代表", "example": "张明"},
+        {"name": "industry", "type": "varchar(50)", "comment": "行业分类", "example": "制造业"},
+        {"name": "industry_code", "type": "varchar(10)", "comment": "行业代码", "example": "C38"},
+        {"name": "region", "type": "varchar(50)", "comment": "所在区域", "example": "南京"}
+      ],
+      "typical_queries": ["企业信息", "企业名称解析", "企业行业"],
+      "related_tables": ["t_corp_deposit", "t_corp_loan", "t_corp_payroll", "t_corp_settle", "t_corp_product"]
+    },
+    "dim_branch": {
+      "table_name": "dim_branch",
+      "business_name": "支行维度表",
+      "business_desc": "记录支行基本信息，包括支行名称、所在区域、管辖行等。当需要解析支行名称、获取支行基本信息时，应该查这张表。",
+      "fields": [
+        {"name": "branch_id", "type": "int", "comment": "支行ID", "example": 201},
+        {"name": "branch_name", "type": "varchar(100)", "comment": "支行名称", "example": "南京新街口支行"},
+        {"name": "region", "type": "varchar(50)", "comment": "所在区域", "example": "南京"},
+        {"name": "parent_branch", "type": "varchar(100)", "comment": "管辖行", "example": "南京分行"},
+        {"name": "open_date", "type": "date", "comment": "成立日期", "example": "2005-06-01"}
+      ],
+      "typical_queries": ["支行信息", "支行名称解析"],
+      "related_tables": ["t_branch_kpi_detail"]
+    }
+  }
+}
